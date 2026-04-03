@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Salon Carousel</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons (for arrows) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<style>
+    .nav-link {
+  color: #000;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-item.dropdown:hover > .nav-link {
+  color: #de73aa;
+}
+
+/* Carousel */
+#hero-carousel .carousel-item img {
+  height: 600px;
+  object-fit: cover;
+}
+
+.carousel-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+}
+
+.carousel-container h1 {
+  color: #de73aa;
+}
+
+.carousel-container p {
+  font-size: 1.25rem;
+}
+
+/* Overlay */
+#hero-carousel .carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Controls */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+/* About Section */
+#about {
+  position: relative;
+  background: #d87786;
+}
+
+#about .img-overlap {
+  position: relative;
+  top: -100px;
+  z-index: 2;
+}
+
+/* General Fix */
+.container,
+.row {
+  overflow: visible !important;
+}
+
+/* Salon Section */
+.section-salon {
+  background-color: #f8f3f0;
+}
+
+.check-icon {
+  color: #d87786;
+  margin-right: 10px;
+}
+
+/* Video Section */
+.image-container {
+  position: relative;
+}
+
+.image-container video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background-color: #d87786;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.play-button:hover {
+  background: #ecb9d1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Button */
+.bbtn {
+  background-color: #d87786;
+  color: #fff;
+}
+
+.bbtn:hover {
+  background-color: #e8b9d1;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 80px 0;
+  background-color: #f8f9fa;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.section-title p {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.testimonial {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  height: 100%;
+  transition: 0.3s;
+}
+
+.testimonial:hover {
+  transform: translateY(-5px);
+}
+
+.testimonial img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+.btn{
+  background-color: #c3516f;
+}
+.btn:hover{
+  background-color:#e18099;
+  color: #000;
+}
+.client-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.call-to-action {
+  padding: 60px 0;
+}
+
+.light-background {
+  background-color: #f8f9fa;
+}
+
+.footer {
+  background-color: #040404;
+  color: #efeaea;
+}
+.footer-links ul li a{
+  color: #efeaea;
+  text-decoration: none;
+}
+.footer-links ul li a:hover {
+  color: #c3516f;
+  padding-left: 8px;
+  text-decoration: none;
+
+}
+.social-links a{
+  color: #c3516f;
+}
+.social-links a:hover {
+  /* background-color: #c3516f; */
+  color: #fff;
+  transform: translateY(-3px);
+}
+.sitename{
+  color: #c3516f;
+  font-size: larger;
+  text-decoration: none;
+}
+
+
+@media (min-width: 992px) {
+  .nav-item.dropdown .dropdown-menu {
+    display: block;
+    opacity: 0;
+    transform: translateY(10px);
+    visibility: hidden;
+    transition: 0.3s;
+  }
+
+  .nav-item.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+}
+
+@media (max-width: 991px) {
+  .call-to-action {
+    text-align: center;
+  }
+
+  .form-subscribe .form-group {
+    flex-direction: column;
+  }
+
+  .form-subscribe .btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial {
+    padding: 30px 20px;
+  }
+
+  .section-title p {
+    font-size: 24px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+</style>
+<body>
+
+
+    <header class="header sticky-top bg-light">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+            <a href="#" class="d-flex align-items-center ps-5">
+                <img src="K-_saloon-removebg-preview.png" alt="Salon Logo" height="100" width="100">
+            </a>
+
+            <nav class="d-none d-xl-flex">
+                <ul class="nav gap-5 pe-5">
+                    <li class="nav-item"><a class="nav-link active" href="#hero-carousel">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Dropdown</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Hair Keratin</a></li>
+                            <li><a class="dropdown-item" href="#">Haircut</a></li>
+                            <li><a class="dropdown-item" href="#">Haircolor</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button class="d-xl-none btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+        </div>
+    </header>
+
+
+
+
+
+
+
+
+
+    <!-- Mobile screen Menu -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="#hero-carousel">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+                <li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#dropdown" data-bs-toggle="dropdown">Dropdown</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Hair Keratin</a></li>
+                        <li><a class="dropdown-item" href="#">Haircut</a></li>
+                        <li><a class="dropdown-item" href="#">Haircolor</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner position-relative">
+
+            <div class="carousel-item active">
+                <img src="saloon2.png" class="d-block w-100" alt="">
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background-color: rgba(0,0,0,0.4); z-index: 1;"></div>
+                <div class="carousel-container">
+                    <h1 class=" fw-bold">Welcome to Salon</h1>
+                    <p class="text-white">
+                        Transform your look, transform your confidence.<br>
+                        Because you deserve to shine every day.
+                    </p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="saloon1.png" class="d-block w-100" alt="">
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background-color: rgba(0,0,0,0.4); z-index: 1;"></div>
+                <div class="carousel-container">
+                    <h1 class="fw-bold">Hair Styling</h1>
+                    <p class="text-white">
+                        Stay ahead with the latest trends.<br>
+                        Style that speaks your personality.
+                    </p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="saloon3.png" class="d-block w-100" alt="">
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background-color: rgba(0,0,0,0.4); z-index: 1;"></div>
+                <div class="carousel-container">
+                    <h1 class=" fw-bold">Professional Care</h1>
+                    <p class="text-white">
+                        Your style, our expertise.<br>
+                        Look and feel amazing every day.
+                    </p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="saloon4.png" class="d-block w-100" alt="">
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background-color: rgba(0,0,0,0.4); z-index: 1;"></div>
+                <div class="carousel-container">
+                    <h1 class="fw-bold">Beauty Services</h1>
+                    <p class="text-white">
+                        Step out with flair.<br>
+                        Own your unique style.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#hero-carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#hero-carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#hero-carousel" data-bs-slide-to="0" class="active"
+                aria-current="true"></button>
+            <button type="button" data-bs-target="#hero-carousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#hero-carousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#hero-carousel" data-bs-slide-to="3"></button>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <section id="services" class="services section py-5">
+        <div class="container text-center mb-5" data-aos="fade-up">
+            <h2>SERVICES</h2>
+            <h5>Where Beauty meets Confidence</h5>
+            <p style="font-size:medium;">Professional Care For Your Skin And Hair</p>
+        </div>
+
+        <div class="container">
+            <div class="row g-4">
+
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 text-center border rounded h-100" data-aos="fade-up"
+                        data-aos-delay="100">
+                        <div class="card mb-3">
+                            <img src="HairStyle.png" class="card-img-top" alt="">
+                        </div>
+                        <h3>Hair Styling</h3>
+                        <p>
+                            Transform your look with trendy cuts and styles.
+                            Our expert stylists bring your hair dreams to life.
+                            Feel confident, fabulous, and refreshed every day.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 text-center border rounded h-100" data-aos="fade-up"
+                        data-aos-delay="200">
+                        <div class="card mb-3">
+                            <img src="Facial.png" class="card-img-top" alt="">
+                        </div>
+                        <h3> Facial Treatment</h3>
+                        <p>
+                            Rejuvenate your skin with our soothing facials.
+                            Nourish, cleanse, and glow naturally.
+                            Relax while we pamper your beauty.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 text-center border rounded h-100" data-aos="fade-up"
+                        data-aos-delay="300">
+                        <div class="card mb-3">
+                            <img src="bridalmakeup.png" class="card-img-top" alt="">
+                        </div>
+                        <h3> Bridal and Party Makeup</h3>
+                        <p>
+                            Shine at every event with stunning makeup.
+                            Tailored looks for weddings, parties, and photoshoots.
+                            Step out feeling glamorous and unforgettable.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-item p-4 text-center border rounded " data-aos="fade-up" data-aos-delay="400">
+                        <div class="card mb-3">
+                            <img src="Manicure.png" class="card-img-top " style="height: 180px;" alt="">
+                        </div>
+                        <h3> Manicure and Pedicure</h3>
+                        <p>
+                            Treat your hands and feet to a pampering session.
+                            Elegant nails that match your style perfectly.
+                            Relax, refresh, and flaunt flawless nails.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+    <section id="about" class="about section ">
+
+        <div class="content my-5">
+            <div class="container">
+                <div class="row" style="align-items: center;">
+
+
+                    <div class="col-lg-6 mb-4 mb-lg-0 mt-5">
+                        <img src="bridalgirl.png" alt="Salon Image" class="img-fluid img-overlap" data-aos="zoom-out">
+                    </div>
+
+
+                    <div class="col-lg-5 ms-auto " data-aos="fade-up" data-aos-delay="100">
+
+                        <h3 class="content-subtitle text-white opacity-40">Why Choose Us</h3>
+
+                        <h2 class="content-title mb-4">
+                            More than <strong>10 years experience</strong> in beauty & salon services
+                        </h2>
+
+                        <p class="opacity-30">
+                            We provide expert beauty solutions with professional stylists,
+                            premium products, and a relaxing environment to enhance your confidence.
+                        </p>
+
+
+                        <div class="row my-5">
+
+                            <div class="col-lg-12 d-flex align-items-start mb-4">
+                                <i class="bi bi-scissors me-4 display-6"></i>
+                                <div>
+                                    <h4 class="m-0 h5 text-white">Expert Hair Styling</h4>
+                                    <p class="text-white opacity-75">
+                                        Trendy cuts and styles designed to match your personality.
+                                    </p>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-12 d-flex align-items-start mb-4">
+                                <i class="bi bi-heart me-4 display-6"></i>
+                                <div>
+                                    <h4 class="m-0 h5 text-white">Skin & Beauty Care</h4>
+                                    <p class="text-white opacity-75">
+                                        Relaxing facials and treatments for glowing, healthy skin.
+                                    </p>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-12 d-flex align-items-start">
+                                <i class="bi bi-brush me-4 display-6"></i>
+                                <div>
+                                    <h4 class="m-0 h5 text-white">Makeup & Nail Services</h4>
+                                    <p class="text-white opacity-75">
+                                        Bridal, party makeup and nail care for a complete look.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <section class="section-salon py-5">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="display-5 mb-4 text-dark">Beauty That Enhances Your Confidence</h2>
+
+                    <p class="lead mb-4 text-muted">
+                        Experience premium salon services designed to refresh your look and relax your mind.
+                        Our professionals use high-quality products to bring out your natural beauty.
+                    </p>
+
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill check-icon"></i>
+                            Professional Hair Styling & Cutting
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill check-icon"></i>
+                            Skin Care & Facial Treatments
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle-fill check-icon"></i>
+                            Bridal & Party Makeup Services
+                        </li>
+                    </ul>
+
+                    <button class="btn bbtn px-4">Book Appointment</button>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="image-container position-relative" data-aos="fade-up-right">
+
+                        <video id="myVideo" class="img-fluid rounded">
+                            <source src="makeup.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="play-button position-absolute top-50 start-50 translate-middle">
+                            <i class="bi bi-play-fill"></i>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="testimonials section" id="testimonials">
+
+        <div class="container section-title text-center">
+            <h2>Reviews</h2>
+            <p>Our Satisfied customers</p>
+        </div><!-- End Section Title -->
+
+        <div class="testimonial-wrap">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="testimonial">
+                            <img src="girl1.png" alt="Testimonial author">
+                            <blockquote>
+                                <p>
+                                    "Lorem ipsum dolor sit, amet consectetur adipisicing
+                                    elit. Provident deleniti iusto molestias, dolore vel fugiat
+                                    ab placeat ea?"
+                                </p>
+                            </blockquote>
+                            <p class="client-name">Sara Zainab</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="testimonial">
+                            <img src="girl2.png" alt="Testimonial author">
+                            <blockquote>
+                                <p>
+                                    "Lorem ipsum dolor sit, amet consectetur adipisicing
+                                    elit. Provident deleniti iusto molestias, dolore vel fugiat
+                                    ab placeat ea?"
+                                </p>
+                            </blockquote>
+                            <p class="client-name">Dua Fatima</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="testimonial">
+                            <img src="girl3.png" alt="Testimonial author">
+                            <blockquote>
+                                <p>
+                                    "Lorem ipsum dolor sit, amet consectetur adipisicing
+                                    elit. Provident deleniti iusto molestias, dolore vel fugiat
+                                    ab placeat ea?"
+                                </p>
+                            </blockquote>
+                            <p class="client-name">Noor Horain</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="testimonial">
+                            <img src="girl4.png" alt="Testimonial author">
+                            <blockquote>
+                                <p>
+                                    "Lorem ipsum dolor sit, amet consectetur adipisicing
+                                    elit. Provident deleniti iusto molestias, dolore vel fugiat
+                                    ab placeat ea?"
+                                </p>
+                            </blockquote>
+                            <p class="client-name">Sana Fatima</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section id="call-to-action" class="call-to-action section light-background">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h3>Subscribe To Our Newsletter</h3>
+                    <p class="opacity-20">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Nesciunt, reprehenderit!
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <form action="forms/newsletter.php" method="POST" class="form-subscribe php-email-form">
+                        <div class="form-group d-flex align-items-stretch">
+                            <input type="email" name="email" class="form-control" placeholder="Enter your e-mail"
+                                required>
+                            <input type="submit" class="btn px-4" value="Subscribe">
+                        </div>
+                        <div class="loading">Loading..</div>
+                        <div class="error-message"></div>
+                        <div class="sent-message">
+                            Your subscription request has been sent. Thank you!
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <footer id="footer" class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row gy-3">
+                    <div class="col-lg-4 col-md-6 footer-about">
+
+                        <span class="sitename">KS Salon</span>
+
+                        <div class="footer-contact pt-3">
+                            <p>123 Beauty Avenue, Suite 100</p>
+                            <p>Beverly Hills, CA 90210</p>
+                            <p class="mt-3"><strong>Phone:</strong> <span>+92 3005672819</span></p>
+                            <p><strong>Email:</strong> <span>hello@KSsalon.com</span></p>
+                            <p><strong>Hours:</strong> <span>Mon-Sat: 9AM - 8PM</span></p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#hero-carousel">Home</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#services">Services</a></li>
+
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 footer-links">
+                        <h4>Our Services</h4>
+                        <ul>
+                            <li><a href="#">Hair Coloring</a></li>
+                            <li><a href="#">Party Makeups</a></li>
+                            <li><a href="#">Nail Care</a></li>
+                            <li><a href="#">Bridal Packages</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 footer-links">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Book Online</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Cancellation Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright text-center">
+            <div
+                class="container d-flex flex-column flex-lg-row justify-content-center justify-content-lg-between align-items-center">
+                <div class="d-flex flex-column align-items-center align-items-lg-start mb-3 mb-lg-0">
+                    <div>© Copyright <strong><span>KS Salon</span></strong>. All Rights Reserved</div>
+                    <div class="credits">Designed with elegance for your beauty</div>
+                </div>
+                <div class="social-links order-first order-lg-last">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        const video = document.getElementById("myVideo");
+        const btn = document.querySelector(".play-button");
+
+        btn.addEventListener("click", () => {
+            if (video.paused) {
+                video.play();
+                btn.style.display = "none";
+            }
+        });
+    </script>
+
+
+    <script>
+        AOS.init();
+    </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
